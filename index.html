@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS NETZTECHNIK – Baustellenbericht</title>
+<style>
+:root{--green:#23834b;--dark:#202a25;--bg:#f3f6f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--dark)}
+header{background:var(--dark);color:white;padding:22px 18px;border-bottom:5px solid var(--green)}
+header h1{margin:0;font-size:23px;letter-spacing:.5px}header p{margin:6px 0 0;color:#d7e3dc}
+main{max-width:720px;margin:20px auto;padding:0 14px 32px}.panel{background:white;border-radius:14px;padding:18px;box-shadow:0 3px 14px #17251c12}
+h2{font-size:18px;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{margin-bottom:13px}.wide{grid-column:1/-1}label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5ce;border-radius:9px;font:inherit;background:#fff;color:var(--dark)}
+textarea{min-height:86px;resize:vertical}.checks{display:flex;gap:22px;padding:8px 0}.checks label{font-weight:500;display:flex;align-items:center;gap:7px}.checks input{width:auto}
+button{width:100%;border:0;border-radius:10px;padding:15px;background:var(--green);color:white;font-size:17px;font-weight:700;margin-top:8px}
+.note{font-size:12px;color:#607067;margin:12px 2px 0}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style></head>
+<body>
+<header><h1>MS NETZTECHNIK</h1><p>Digitaler Baustellenbericht</p></header>
+<main><section class="panel">
+<h2>Baustellenbericht ausfüllen</h2>
+<form id="report">
+<div class="grid">
+<div class="field"><label for="mitarbeiter">Mitarbeiter</label><input id="mitarbeiter" name="Mitarbeiter"></div>
+<div class="field"><label for="datum">Datum</label><input id="datum" name="Datum" type="date"></div>
+<div class="field"><label for="kls">KLS-ID</label><input id="kls" name="KLS-ID" value="17969931"></div>
+<div class="field"><label for="adresse">Adresse</label><input id="adresse" name="Adresse" value="Dr.-Hans-Richter-Str. 7, 95445 Bayreuth"></div>
+<div class="field"><label for="hommes">Hommes Connect</label><input id="hommes" name="Hommes Connect" value="0 Connect"></div>
+<div class="field"><label for="gwv">GWV-Basismodul</label><input id="gwv" name="GWV-Basismodul" value="1x"></div>
+<div class="field"><label for="ftth">FTTH-Montage</label><input id="ftth" name="FTTH-Montage" value="3x SP Steck"></div>
+<div class="field"><label for="kabel">GF-Kabel Einzug</label><input id="kabel" name="GF-Kabel Einzug" value="42m 4Fs"></div>
+<div class="field"><label for="metall">Metallkanal</label><input id="metall" name="Metallkanal" value="0m"></div>
+<div class="field"><label for="kunststoff">Kunststoff-Kanal/Rohr</label><input id="kunststoff" name="Kunststoff-Kanal/Rohr" value="3m"></div>
+<div class="field"><label for="spleisse">Spleiße/Pigtails</label><input id="spleisse" name="Spleiße/Pigtails" value="6"></div>
+<div class="field"><label for="durchbrueche">Durchbrüche</label><input id="durchbrueche" name="Durchbrüche" value="4"></div>
+<div class="field"><label for="we">WE</label><input id="we" name="WE" value="6"></div>
+<div class="field"><label for="ge">GE</label><input id="ge" name="GE" value="0"></div>
+<div class="field"><label for="aufzug">Fahrstuhl</label><input id="aufzug" name="Fahrstuhl" value="0"></div>
+<div class="field"><label for="bma">Brandmeldeanlage</label><input id="bma" name="Brandmeldeanlage"></div>
+<div class="field"><label for="gv">GV</label><input id="gv" name="GV"></div>
+<div class="field wide"><label>AP vorhanden</label><div class="checks"><label><input type="radio" name="AP vorhanden" value="Ja" checked> Ja</label><label><input type="radio" name="AP vorhanden" value="Nein"> Nein</label></div></div>
+<div class="field wide"><label for="besonderheiten">Besonderheiten</label><textarea id="besonderheiten" name="Besonderheiten"></textarea></div>
+<div class="field wide"><label for="abbruch">Abbruch GWV Grund</label><textarea id="abbruch" name="Abbruch GWV Grund"></textarea></div>
+</div>
+<button type="button" onclick="sendReport()">Bericht per WhatsApp senden</button>
+</form>
+<p class="note">Beim Tippen auf den Button öffnet sich WhatsApp mit dem ausgefüllten Bericht. Bitte dort die Nachricht prüfen und auf „Senden“ tippen.</p>
+</section></main>
+<script>
+document.getElementById('datum').value=new Date().toISOString().slice(0,10);
+function sendReport(){
+ const f=document.getElementById('report');const d=new FormData(f);let msg='MS NETZTECHNIK – BAUSTELLENBERICHT\n\n';
+ for(const [k,v] of d.entries()) msg+=k+': '+(v||'–')+'\n';
+ window.location.href='https://wa.me/491633779217?text='+encodeURIComponent(msg);
+}
+</script></body></html>
